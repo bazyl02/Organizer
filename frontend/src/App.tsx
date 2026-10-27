@@ -1,35 +1,65 @@
 import { useEffect, useState } from 'react';
+import type { FormEvent } from 'react';
 
-interface HelloResponse {
-    message: string;
-}
+import type { Task } from './types/Task';
+import { getTasks, createTask } from './services/taskApi';
 
 function App() {
-    const [message, setMessage] = useState<string>('Loading...');
+    const [tasks, setTasks] = useState<Task[]>([]);
+    const [newTaskTitle, setNewTaskTitle] = useState('');
+    const [error, setError] = useState('');
 
     useEffect(() => {
-        fetch('/api/hello')
-            .then((response) => {
-                if (!response.ok) {
-                    throw new Error('Failed to fetch message');
-                }
-
-                return response.json() as Promise<HelloResponse>;
-            })
-            .then((data) => {
-                setMessage(data.message);
-            })
-            .catch((error) => {
-                console.error(error);
-                setMessage('Error connecting to backend');
-            });
+        getTasks()
+            .then(setTasks)
+            .catch(() => setError('Failed to load tasks'));
     }, []);
 
+    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+
+        const title = newTaskTitle.trim();
+
+        if (!title) return;
+
+        try {
+            const task = await createTask(title);
+
+            setTasks((previousTasks) => [...previousTasks, task]);
+            setNewTaskTitle('');
+            setError('');
+        } catch {
+            setError('Failed to create task');
+        }
+    }
+
     return (
-        <div>
+        <main>
             <h1>My Organizer</h1>
-            <p>Backend says: {message}</p>
-        </div>
+
+            <form onSubmit={handleSubmit}>
+                <input
+                    type="text"
+                    placeholder="Enter task title"
+                    value={newTaskTitle}
+                    onChange={(event) => setNewTaskTitle(event.target.value)}
+                />
+
+                <button type="submit">Add Task</button>
+            </form>
+
+            {error && <p style={{ color: 'red' }}>{error}</p>}
+
+            <h2>Tasks</h2>
+
+            <ul>
+                {tasks.map((task) => (
+                    <li key={task.id}>
+                        {task.title}
+                    </li>
+                ))}
+            </ul>
+        </main>
     );
 }
 

@@ -6,6 +6,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("api/tasks")
@@ -25,5 +26,18 @@ public class TaskController {
     @ResponseStatus(HttpStatus.CREATED)
     public Task createTask(@RequestBody Task task) {
         return taskService.createTask(task);
+    }
+
+    @PatchMapping("/{id}/completion")
+    public Task updateTaskCompletion(@PathVariable Long id, @RequestBody Map<String,Boolean> request){
+        boolean completed = request.get("completed");
+
+        return taskService.updateTaskCompletion(id,completed);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteTask(@PathVariable Long id){
+        taskService.deleteTask(id);
     }
 }

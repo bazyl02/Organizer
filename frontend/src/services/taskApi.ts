@@ -32,3 +32,32 @@ export async function createTask(title: string): Promise<Task> {
 
     return response.json();
 }
+
+export async function updateTaskCompletion(
+    id: number,
+    completed: boolean
+): Promise<Task> {
+    const response = await fetch(`${API_URL}/${id}/completion`, {
+        method: 'PATCH',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ completed }),
+    });
+
+    if (!response.ok) {
+        throw new Error('Failed to update task');
+    }
+
+    return response.json();
+}
+
+export async function deleteTask(id: number): Promise<void> {
+    const response = await fetch(`${API_URL}/${id}`, {
+        method: 'DELETE',
+    });
+
+    if (!response.ok) {
+        throw new Error('Failed to delete task');
+    }
+}

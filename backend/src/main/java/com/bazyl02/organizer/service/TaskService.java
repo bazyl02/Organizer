@@ -1,7 +1,9 @@
 package com.bazyl02.organizer.service;
 
 import com.bazyl02.organizer.model.Task;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -38,5 +40,23 @@ public class TaskService {
         task.setId(nextId.getAndIncrement());
         tasks.add(task);
         return task;
+    }
+
+    public Task updateTaskCompletion(Long id, boolean completed){
+        Task task = findTaskById(id);
+        task.setCompleted(completed);
+        return task;
+    }
+
+    public void deleteTask(Long id){
+        Task task = findTaskById(id);
+        tasks.remove(task);
+    }
+
+    private Task findTaskById(Long id){
+        return tasks.stream()
+                .filter(task -> task.getId().equals(id))
+                .findFirst()
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"Task not found"));
     }
 }

@@ -1,6 +1,7 @@
 package com.bazyl02.organizer.service;
 
 import com.bazyl02.organizer.model.Task;
+import com.bazyl02.organizer.repository.TaskRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -11,52 +12,38 @@ import java.util.concurrent.atomic.AtomicLong;
 
 @Service
 public class TaskService {
-    private final List<Task> tasks = new ArrayList<>();
-    private final AtomicLong nextId = new AtomicLong(1);
+    private final TaskRepository taskRepository;
 
-    public TaskService() {
-        tasks.add(new Task(
-                nextId.getAndIncrement(),
-                "Learn Spring Boot",
-                "Create my first REST API",
-                false,
-                null
-        ));
-
-        tasks.add(new Task(
-                nextId.getAndIncrement(),
-                "Learn React",
-                "Connect React to Spring Boot",
-                false,
-                null
-        ));
+    public TaskService(TaskRepository taskRepository) {
+        this.taskRepository = taskRepository;
     }
 
     public List<Task> getAllTasks() {
-        return tasks;
+        return taskRepository.findAll();
     }
 
     public Task createTask(Task task) {
-        task.setId(nextId.getAndIncrement());
-        tasks.add(task);
-        return task;
+        task.setId(null);
+        return taskRepository.save(task);
     }
 
     public Task updateTaskCompletion(Long id, boolean completed){
         Task task = findTaskById(id);
         task.setCompleted(completed);
-        return task;
+        return taskRepository.save(task);
     }
 
     public void deleteTask(Long id){
         Task task = findTaskById(id);
-        tasks.remove(task);
+        taskRepository.delete(task);
     }
 
     private Task findTaskById(Long id){
-        return tasks.stream()
-                .filter(task -> task.getId().equals(id))
-                .findFirst()
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"Task not found"));
+        return taskRepository
+                .findById(id)
+                .orElseThrow(
+                        () -> new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "Task not found"));
     }
 }

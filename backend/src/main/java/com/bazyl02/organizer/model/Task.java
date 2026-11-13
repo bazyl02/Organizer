@@ -1,11 +1,19 @@
 package com.bazyl02.organizer.model;
 
+import jakarta.persistence.*;
 import java.time.LocalDate;
 
+@Entity
+@Table(name = "tasks")
 public class Task {
-    private String title;
-    private String description;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(nullable = false)
+    private String title;
+
+    private String description;
     private boolean completed;
     private LocalDate dueDate;
 

@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
-import type { FormEvent } from 'react';
 
 import type { Task } from './types/Task';
 import { getTasks, createTask, updateTaskCompletion, deleteTask } from './services/taskApi';
+import CreateTaskDialog from './components/CreateTaskDialog';
+import type { CreateTaskRequest } from './services/taskApi';
 
 function App() {
     const [tasks, setTasks] = useState<Task[]>([]);
-    const [newTaskTitle, setNewTaskTitle] = useState('');
     const [error, setError] = useState('');
+    const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
 
     useEffect(() => {
         getTasks()
@@ -15,22 +16,10 @@ function App() {
             .catch(() => setError('Failed to load tasks'));
     }, []);
 
-    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-        event.preventDefault();
+    async function handleCreateTask(taskData: CreateTaskRequest) {
+        const newTask = await createTask(taskData);
 
-        const title = newTaskTitle.trim();
-
-        if (!title) return;
-
-        try {
-            const task = await createTask(title);
-
-            setTasks((previousTasks) => [...previousTasks, task]);
-            setNewTaskTitle('');
-            setError('');
-        } catch {
-            setError('Failed to create task');
-        }
+        setTasks((currentTasks) => [...currentTasks, newTask]);
     }
 
     async function handleCompletionChange(task: Task) {
@@ -65,16 +54,16 @@ function App() {
         <main>
             <h1>My Organizer</h1>
 
-            <form onSubmit={handleSubmit}>
-                <input
-                    type="text"
-                    placeholder="Enter task title"
-                    value={newTaskTitle}
-                    onChange={(event) => setNewTaskTitle(event.target.value)}
-                />
+            <button onClick={() => setIsCreateDialogOpen(true)}>
+                Create task
+            </button>
 
-                <button type="submit">Add Task</button>
-            </form>
+            {isCreateDialogOpen && (
+                <CreateTaskDialog
+                    onClose={() => setIsCreateDialogOpen(false)}
+                    onCreate={handleCreateTask}
+                />
+            )}
 
             {error && <p style={{ color: 'red' }}>{error}</p>}
 

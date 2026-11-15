@@ -2,6 +2,12 @@
 
 const API_URL = '/api/tasks';
 
+export interface CreateTaskRequest {
+    title: string;
+    description: string;
+    dueDate: string | null;
+}
+
 export async function getTasks(): Promise<Task[]> {
     const response = await fetch(API_URL);
 
@@ -12,17 +18,15 @@ export async function getTasks(): Promise<Task[]> {
     return response.json();
 }
 
-export async function createTask(title: string): Promise<Task> {
+export async function createTask(task: CreateTaskRequest): Promise<Task> {
     const response = await fetch(API_URL, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-            title,
-            description: '',
+            ...task,
             completed: false,
-            dueDate: null,
         }),
     });
 

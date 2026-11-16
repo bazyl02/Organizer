@@ -5,6 +5,8 @@ import { getTasks, createTask, updateTaskCompletion, deleteTask } from './servic
 import CreateTaskModal from './components/CreateTaskModal';
 import type { CreateTaskRequest } from './services/taskApi';
 
+import "./App.css"
+
 function App() {
     const [tasks, setTasks] = useState<Task[]>([]);
     const [error, setError] = useState('');
@@ -69,29 +71,64 @@ function App() {
 
             <h2>Tasks</h2>
 
-            <ul>
+            <table className="taskList">
+                <tr className="taskList-Header">
+                    <td className="listHeader-CheckBox">
+                    
+                    </td>
+                    <td className="listHeader-Title">
+                    
+                    </td>
+                    <td className="listHeader-Remove">
+                    
+                    </td>
+                </tr>
                 {tasks.map((task) => (
-                    <li key={task.id}>
-                        <input
-                            type="checkbox"
-                            checked={task.completed}
-                            onChange={() => handleCompletionChange(task)}
-                        />
-                        <span
-                            style={{
-                                textDecoration: task.completed
-                                    ? 'line-through'
-                                    : 'none',
-                            }}
-                        >
-                            {task.title}
-                        </span>
-                        <button onClick={() => handleDelete(task.id)}>
-                            Delete
-                        </button>
-                    </li>
+                    <tr className="task">
+                        <td className="task-CheckBox">
+                            <input
+                                className="task-CheckBoxInput"
+                                type="checkbox"
+                                checked={task.completed}
+                                onChange={() => handleCompletionChange(task)}
+                            />
+                        </td>
+                        <td className="task-Title">
+                            <span
+                                style={{
+                                    textDecoration: task.completed
+                                        ? 'line-through'
+                                        : 'none',
+                                }} className="task-TitleText"
+                            >
+                                {task.title}
+                            </span>
+                        </td>
+                        <td className="task-Remove">
+                            <button onClick={() => handleDelete(task.id)} className="task-RemoveButton">
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="18"
+                                    height="18"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                >
+                                    <path d="M3 6h18" />
+                                    <path d="M8 6V4h8v2" />
+                                    <path d="M19 6l-1 14H6L5 6" />
+                                    <path d="M10 11v6" />
+                                    <path d="M14 11v6" />
+                                </svg>
+                            </button>
+                        </td>
+                    </tr>
                 ))}
-            </ul>
+
+            </table>
         </main>
     );
 }

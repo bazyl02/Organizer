@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 import type { Task } from './types/Task';
 import { getTasks, createTask, updateTaskCompletion, deleteTask } from './services/taskApi';
-import CreateTaskDialog from './components/CreateTaskDialog';
+import CreateTaskModal from './components/CreateTaskModal';
 import type { CreateTaskRequest } from './services/taskApi';
 
 function App() {
@@ -59,7 +59,7 @@ function App() {
             </button>
 
             {isCreateDialogOpen && (
-                <CreateTaskDialog
+                <CreateTaskModal
                     onClose={() => setIsCreateDialogOpen(false)}
                     onCreate={handleCreateTask}
                 />

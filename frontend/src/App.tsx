@@ -54,11 +54,7 @@ function App() {
 
     return (
         <main>
-            <h1>My Organizer</h1>
-
-            <button onClick={() => setIsCreateDialogOpen(true)}>
-                Create task
-            </button>
+            <h1>Organizer</h1>
 
             {isCreateDialogOpen && (
                 <CreateTaskModal
@@ -69,18 +65,34 @@ function App() {
 
             {error && <p style={{ color: 'red' }}>{error}</p>}
 
-            <h2>Tasks</h2>
-
             <table className="taskList">
                 <tr className="taskList-Header">
                     <td className="listHeader-CheckBox">
                     
                     </td>
                     <td className="listHeader-Title">
-                    
+                        Title
+                    </td>
+                    <td className="listHeader-Date">
+                        Due Date
                     </td>
                     <td className="listHeader-Remove">
-                    
+                        <button onClick={() => setIsCreateDialogOpen(true)} className="createTaskButton">
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="18"
+                                height="18"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            >
+                                <path d="M12 5v14" />
+                                <path d="M5 12h14" />
+                            </svg>
+                        </button>
                     </td>
                 </tr>
                 {tasks.map((task) => (
@@ -103,6 +115,9 @@ function App() {
                             >
                                 {task.title}
                             </span>
+                        </td>
+                        <td className="task-Date">
+                            {task.dueDate}
                         </td>
                         <td className="task-Remove">
                             <button onClick={() => handleDelete(task.id)} className="task-RemoveButton">

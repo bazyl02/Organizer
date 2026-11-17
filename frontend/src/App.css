@@ -30,6 +30,10 @@
     height: 24px;
 }
 
+.task-Date {
+    width:128px;
+}
+
 .task-Remove {
     width: 16px;
 }
@@ -64,4 +68,29 @@
 }
 .listHeader-Remove {
     width: 16px;
+    align-items: center;
+    justify-content: center;
+    
 }
+.createTaskButton {
+    color: #00aa00;
+    background: transparent;
+    border: none;
+    padding: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.createTaskButton:hover {
+    color: #26dc26;
+    background: #c2fec2;
+}
+
+.h1{
+    padding-bottom: 15px;
+}
+

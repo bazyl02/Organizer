@@ -1,9 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 
 import type { Task } from './types/Task';
 import { getTasks, createTask, updateTaskCompletion, deleteTask } from './services/taskApi';
 import CreateTaskModal from './components/CreateTaskModal';
 import type { CreateTaskRequest } from './services/taskApi';
+import { sortTasks } from './utils/sortTasks';
+import type { SortField, SortDirection } from './types/TaskSorting';
+import type { SortOption } from './types/TaskSorting';
 
 import "./App.css"
 
@@ -11,12 +14,30 @@ function App() {
     const [tasks, setTasks] = useState<Task[]>([]);
     const [error, setError] = useState('');
     const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
+    const [sortOption, setSortOption] = useState<SortOption>({
+        field: 'none',
+        direction: 'asc',
+    });
+
+    const sortedTasks = useMemo(
+        () => sortTasks(tasks, sortOption),
+        [tasks, sortOption]
+    );
 
     useEffect(() => {
         getTasks()
             .then(setTasks)
             .catch(() => setError('Failed to load tasks'));
     }, []);
+
+    function handleSortChange(value: string) {
+        const [field, direction] = value.split('-') as [
+            SortField,
+            SortDirection
+        ];
+
+        setSortOption({ field, direction });
+    }
 
     async function handleCreateTask(taskData: CreateTaskRequest) {
         const newTask = await createTask(taskData);
@@ -65,6 +86,27 @@ function App() {
 
             {error && <p style={{ color: 'red' }}>{error}</p>}
 
+            <div className="sorting-control">
+                <label htmlFor="task-sort">Sort by:</label>
+
+                <select
+                    id="task-sort"
+                    value={`${sortOption.field}-${sortOption.direction}`}
+                    onChange={(event) => handleSortChange(event.target.value)}
+                >
+                    <option value="none-asc">Default order</option>
+
+                    <option value="completion-asc">Incomplete first</option>
+                    <option value="completion-desc">Completed first</option>
+
+                    <option value="title-asc">Title (A-Z)</option>
+                    <option value="title-desc">Title (Z-A)</option>
+
+                    <option value="dueDate-asc">Due date (earliest first)</option>
+                    <option value="dueDate-desc">Due date (latest first)</option>
+                </select>
+            </div>
+
             <table className="taskList">
                 <tr className="taskList-Header">
                     <td className="listHeader-CheckBox">
@@ -95,7 +137,7 @@ function App() {
                         </button>
                     </td>
                 </tr>
-                {tasks.map((task) => (
+                {sortedTasks.map((task) => (
                     <tr className="task">
                         <td className="task-CheckBox">
                             <input

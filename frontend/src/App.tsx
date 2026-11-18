@@ -8,12 +8,15 @@ import { sortTasks } from './utils/sortTasks';
 import type { SortField, SortDirection } from './types/TaskSorting';
 import type { SortOption } from './types/TaskSorting';
 
+import wrench from './assets/wrench.svg';
+
 import "./App.css"
 
 function App() {
     const [tasks, setTasks] = useState<Task[]>([]);
     const [error, setError] = useState('');
     const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
+    const [expandedTaskId, setExpandedTaskId] = useState<number | null>(null);
     const [sortOption, setSortOption] = useState<SortOption>({
         field: 'none',
         direction: 'asc',
@@ -29,6 +32,12 @@ function App() {
             .then(setTasks)
             .catch(() => setError('Failed to load tasks'));
     }, []);
+
+    function handleTaskExpand(taskId: number) {
+        setExpandedTaskId((currentId) =>
+            currentId === taskId ? null : taskId
+        );
+    }
 
     function handleSortChange(value: string) {
         const [field, direction] = value.split('-') as [
@@ -108,6 +117,7 @@ function App() {
             </div>
 
             <table className="taskList">
+                <thead>
                 <tr className="taskList-Header">
                     <td className="listHeader-CheckBox">
                     
@@ -136,14 +146,21 @@ function App() {
                             </svg>
                         </button>
                     </td>
-                </tr>
-                {sortedTasks.map((task) => (
-                    <tr className="task">
+                    </tr>
+                </thead>
+                <tbody>
+                {sortedTasks.map((task) => {
+                    const isExpanded = expandedTaskId === task.id;
+
+                    return (
+                    <> 
+                        <tr className="task" onClick={() => {handleTaskExpand(task.id);}}>
                         <td className="task-CheckBox">
                             <input
                                 className="task-CheckBoxInput"
                                 type="checkbox"
                                 checked={task.completed}
+                                onClick={(event) => event.stopPropagation()}
                                 onChange={() => handleCompletionChange(task)}
                             />
                         </td>
@@ -159,10 +176,10 @@ function App() {
                             </span>
                         </td>
                         <td className="task-Date">
-                            {task.dueDate}
+                            {task.dueDate || '-'}
                         </td>
                         <td className="task-Remove">
-                            <button onClick={() => handleDelete(task.id)} className="task-RemoveButton">
+                            <button onClick={(event) => { event.stopPropagation(); handleDelete(task.id); }} className="task-RemoveButton">
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
                                     width="18"
@@ -182,9 +199,29 @@ function App() {
                                 </svg>
                             </button>
                         </td>
-                    </tr>
-                ))}
+                        </tr>
 
+                        {isExpanded && (
+                            <tr>
+                                <td colSpan={3} className="task-Description">
+                                        {task.description || 'No description provided.'}
+                                </td>
+                                <td className="modifySpace">
+                                     <button className="task-modifyButton">
+                                         <img
+                                             src={wrench}
+                                             alt="Modify"
+                                             width="18"
+                                             height="18"
+                                         />
+                                     </button>
+                                </td>
+                            </tr>
+                        )} 
+                    </>
+                    )
+                })}
+                </tbody>
             </table>
         </main>
     );

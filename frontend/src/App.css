@@ -9,6 +9,25 @@
 }
 .task {
     background-color: rgba(55, 55, 58, 1);
+    cursor: pointer;
+}
+
+.task:hover {
+    background-color: rgba(64, 64, 68, 1);
+}
+
+.task-DescriptionRow td {
+    padding: 0;
+}
+
+.task-Description {
+    padding: 8px 16px !important;
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: #888;
+    background-color: rgba(32, 32, 32, 0.02);
+    
 }
 
 .task-Title{
@@ -92,5 +111,21 @@
 
 .h1{
     padding-bottom: 15px;
+}
+
+.task-modifyButton {
+    border: none;
+    background: none;
+    padding: 6px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.task-modifyButton:hover {
+    background-color: #777777;
+}
+
+.modifySpace {
+    rgba(55, 55, 58, 1)
 }
 

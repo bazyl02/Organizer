@@ -1,8 +1,8 @@
 import { useEffect, useState, useMemo } from 'react';
 
 import type { Task } from './types/Task';
-import { getTasks, createTask, updateTaskCompletion, deleteTask } from './services/taskApi';
-import CreateTaskModal from './components/CreateTaskModal';
+import { getTasks, createTask, updateTask, updateTaskCompletion, deleteTask } from './services/taskApi';
+import TaskModal from './components/TaskModal';
 import type { CreateTaskRequest } from './services/taskApi';
 import { sortTasks } from './utils/sortTasks';
 import type { SortField, SortDirection } from './types/TaskSorting';
@@ -17,6 +17,7 @@ function App() {
     const [error, setError] = useState('');
     const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
     const [expandedTaskId, setExpandedTaskId] = useState<number | null>(null);
+    const [taskToEdit, setTaskToEdit] = useState<Task | null>(null);
     const [sortOption, setSortOption] = useState<SortOption>({
         field: 'none',
         direction: 'asc',
@@ -48,10 +49,22 @@ function App() {
         setSortOption({ field, direction });
     }
 
-    async function handleCreateTask(taskData: CreateTaskRequest) {
-        const newTask = await createTask(taskData);
+    async function handleSaveTask(taskData: CreateTaskRequest) {
+        if (taskToEdit) {
+            // Update existing task
+            const updatedTask = await updateTask(taskToEdit.id, taskData);
 
-        setTasks((currentTasks) => [...currentTasks, newTask]);
+            setTasks((currentTasks) =>
+                currentTasks.map((task) =>
+                    task.id === updatedTask.id ? updatedTask : task
+                )
+            );
+        } else {
+            // Create new task
+            const newTask = await createTask(taskData);
+
+            setTasks((currentTasks) => [...currentTasks, newTask]);
+        }
     }
 
     async function handleCompletionChange(task: Task) {
@@ -86,10 +99,12 @@ function App() {
         <main>
             <h1>Organizer</h1>
 
-            {isCreateDialogOpen && (
-                <CreateTaskModal
-                    onClose={() => setIsCreateDialogOpen(false)}
-                    onCreate={handleCreateTask}
+            {(isCreateDialogOpen || taskToEdit !== null)&&(
+                <TaskModal
+                    key={taskToEdit?.id ?? 'new-task'}
+                    task={taskToEdit ?? undefined}
+                    onClose={() => { setIsCreateDialogOpen(false); setTaskToEdit(null); }}
+                    onSubmit={handleSaveTask}
                 />
             )}
 
@@ -129,7 +144,10 @@ function App() {
                         Due Date
                     </td>
                     <td className="listHeader-Remove">
-                        <button onClick={() => setIsCreateDialogOpen(true)} className="createTaskButton">
+                            <button onClick={() => {
+                                setTaskToEdit(null);
+                                setIsCreateDialogOpen(true);
+                            }} className="createTaskButton">
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
                                 width="18"
@@ -207,7 +225,10 @@ function App() {
                                         {task.description || 'No description provided.'}
                                 </td>
                                 <td className="modifySpace">
-                                     <button className="task-modifyButton">
+                                        <button className="task-modifyButton" onClick={(event) => {
+                                            event.stopPropagation();
+                                            setTaskToEdit(task);
+                                        }}>
                                          <img
                                              src={wrench}
                                              alt="Modify"

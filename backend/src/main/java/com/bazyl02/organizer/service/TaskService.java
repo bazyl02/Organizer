@@ -1,5 +1,6 @@
 package com.bazyl02.organizer.service;
 
+import com.bazyl02.organizer.dto.UpdateTaskRequest;
 import com.bazyl02.organizer.model.Task;
 import com.bazyl02.organizer.repository.TaskRepository;
 import org.springframework.http.HttpStatus;
@@ -36,6 +37,16 @@ public class TaskService {
     public void deleteTask(Long id){
         Task task = findTaskById(id);
         taskRepository.delete(task);
+    }
+
+    public Task updateTaskDetails(Long id, UpdateTaskRequest request) {
+        Task task = findTaskById(id);
+
+        task.setTitle(request.getTitle());
+        task.setDescription(request.getDescription());
+        task.setDueDate(request.getDueDate());
+
+        return taskRepository.save(task);
     }
 
     private Task findTaskById(Long id){

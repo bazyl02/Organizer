@@ -37,6 +37,22 @@ export async function createTask(task: CreateTaskRequest): Promise<Task> {
     return response.json();
 }
 
+export async function updateTask(id: number, task: CreateTaskRequest): Promise<Task> {
+    const response = await fetch(`${API_URL}/${id}`, {
+        method: 'PATCH',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(task),
+    });
+
+    if (!response.ok) {
+        throw new Error('Failed to update task');
+    }
+
+    return response.json();
+}
+
 export async function updateTaskCompletion(
     id: number,
     completed: boolean

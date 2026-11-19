@@ -1,5 +1,6 @@
 package com.bazyl02.organizer.controller;
 
+import com.bazyl02.organizer.dto.UpdateTaskRequest;
 import com.bazyl02.organizer.model.Task;
 import com.bazyl02.organizer.service.TaskService;
 import org.springframework.http.HttpStatus;
@@ -33,6 +34,11 @@ public class TaskController {
         boolean completed = request.get("completed");
 
         return taskService.updateTaskCompletion(id,completed);
+    }
+
+    @PatchMapping("/{id}")
+    public Task updateTask(@PathVariable Long id, @RequestBody UpdateTaskRequest request) {
+        return taskService.updateTaskDetails(id, request);
     }
 
     @DeleteMapping("/{id}")

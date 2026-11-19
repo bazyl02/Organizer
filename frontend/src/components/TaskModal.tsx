@@ -1,29 +1,51 @@
 ﻿import { useState } from 'react';
 import type { CreateTaskRequest } from '../services/taskApi';
+import type { Task } from '../types/Task';
+import type { FormEvent } from 'react';
 
-import "./ModifyTaskModal.css"
+import "./TaskModal.css"
 
-interface CreateTaskDialogProps {
+interface TaskDialogProps {
+    task?: Task;
     onClose: () => void;
-    onCreate: (task: CreateTaskRequest) => Promise<void>;
+    onSubmit: (task: CreateTaskRequest) => Promise<void>;
 }
 
-function ModifyTaskModal({ onClose, onCreate, }: CreateTaskDialogProps)
+function TaskModal({task, onClose, onSubmit, }: TaskDialogProps)
 {
-    const [title, setTitle] = useState("");
-    const [description, setDescription] = useState("");
-    const [dueDate, setDueDate] = useState("");
+    const isEditing = task !== undefined;
+
+    const [title, setTitle] = useState(task?.title ?? '');
+    const [description, setDescription] = useState(task?.description ?? '');
+    const [dueDate, setDueDate] = useState(task?.dueDate ?? '');
+
+    const [error, setError] = useState('');
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
     async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
 
-        await onCreate({
-            title: title.trim(),
-            description: description.trim(),
-            dueDate: dueDate || null,
-        });
+        if (!title.trim()) {
+            setError('Task title is required.');
+            return;
+        }
 
-        onClose();
+        setIsSubmitting(true);
+        setError('');
+
+        try {
+            await onSubmit({
+                title: title.trim(),
+                description: description.trim(),
+                dueDate: dueDate || null,
+            });
+
+            onClose();
+        } catch {
+            setError('Could not save the task. Please try again.');
+        } finally {
+            setIsSubmitting(false);
+        }
     }
 
     return (
@@ -36,7 +58,7 @@ function ModifyTaskModal({ onClose, onCreate, }: CreateTaskDialogProps)
                 onMouseDown={(e) => e.stopPropagation()}
             >
                 <div className="modal-header">
-                    <h2 id="modal-title">Modify task</h2>
+                    <h2 id="modal-title">{isEditing ? 'Edit task' : 'Create task'}</h2>
                     <button
                         type="button"
                         className="modal-close"
@@ -77,17 +99,22 @@ function ModifyTaskModal({ onClose, onCreate, }: CreateTaskDialogProps)
                         />
                     </div>
 
+                    {error && (
+                        <p className="dialog-error">{error}</p>
+                    )}
+
                     <div className="modal-actions">
                         <button
                             type="button"
                             className="cancel-button"
                             onClick={onClose}
+                            disabled={isSubmitting}
                         >
                             Cancel
                         </button>
 
-                        <button type="submit" className="create-button">
-                            Save task
+                        <button type="submit" className="create-button" disabled={isSubmitting}>
+                            {isSubmitting ? 'Saving...' : isEditing ? 'Save' : 'Create task'}
                         </button>
                     </div>
                 </form>
@@ -96,4 +123,4 @@ function ModifyTaskModal({ onClose, onCreate, }: CreateTaskDialogProps)
     );
 }
 
-export default ModifyTaskModal;
+export default TaskModal;

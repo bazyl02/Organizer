@@ -27,6 +27,19 @@ export function sortTasks(tasks: Task[], sortOption: SortOption): Task[] {
                 comparison = a.dueDate.localeCompare(b.dueDate);
                 break;
             }
+            case 'priority': {
+                const priorityOrder = {
+                    LOW: 1,
+                    MEDIUM: 2,
+                    HIGH: 3,
+                    CRITICAL: 4,
+                };
+
+                comparison =
+                    priorityOrder[a.priority] - priorityOrder[b.priority];
+
+                break;
+            }
         }
         return sortOption.direction == 'asc' ? comparison : -comparison;
     });

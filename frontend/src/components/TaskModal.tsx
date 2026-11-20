@@ -1,6 +1,6 @@
 ﻿import { useState } from 'react';
 import type { CreateTaskRequest } from '../services/taskApi';
-import type { Task } from '../types/Task';
+import type { Task, TaskPriority } from '../types/Task';
 import type { FormEvent } from 'react';
 
 import "./TaskModal.css"
@@ -18,6 +18,7 @@ function TaskModal({task, onClose, onSubmit, }: TaskDialogProps)
     const [title, setTitle] = useState(task?.title ?? '');
     const [description, setDescription] = useState(task?.description ?? '');
     const [dueDate, setDueDate] = useState(task?.dueDate ?? '');
+    const [priority, setPriority] = useState(task?.priority ?? 'MEDIUM');
 
     const [error, setError] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -38,6 +39,7 @@ function TaskModal({task, onClose, onSubmit, }: TaskDialogProps)
                 title: title.trim(),
                 description: description.trim(),
                 dueDate: dueDate || null,
+                priority,
             });
 
             onClose();
@@ -97,6 +99,20 @@ function TaskModal({task, onClose, onSubmit, }: TaskDialogProps)
                             value={dueDate}
                             onChange={(e) => setDueDate(e.target.value)}
                         />
+                    </div>
+
+                    <div className="form-group">
+                        <label>Priority</label>
+                        <select
+                            id="task-priority"
+                            value={priority}
+                            onChange={(event) => setPriority(event.target.value as TaskPriority)}
+                        >
+                            <option value="LOW">Low</option>
+                            <option value="MEDIUM">Medium</option>
+                            <option value="HIGH">High</option>
+                            <option value="CRITICAL">Critical</option>
+                        </select>
                     </div>
 
                     {error && (

@@ -128,6 +128,9 @@ function App() {
 
                     <option value="dueDate-asc">Due date (earliest first)</option>
                     <option value="dueDate-desc">Due date (latest first)</option>
+
+                    <option value="priority-asc">Priority (Low-Critical)</option>
+                    <option value="priority-desc">Priority (Critical-Low)</option>
                 </select>
             </div>
 
@@ -139,6 +142,9 @@ function App() {
                     </td>
                     <td className="listHeader-Title">
                         Title
+                    </td>
+                    <td className="listHeader-Priority">
+                        Priority
                     </td>
                     <td className="listHeader-Date">
                         Due Date
@@ -192,6 +198,12 @@ function App() {
                             >
                                 {task.title}
                             </span>
+                                </td>
+                        <td className="task-Priority">
+                            <span className={`priority-badge priority-${task.priority.toLowerCase()}`}>
+                                {task.priority.charAt(0) +
+                                    task.priority.slice(1).toLowerCase()}
+                            </span>
                         </td>
                         <td className="task-Date">
                             {task.dueDate || '-'}
@@ -221,7 +233,7 @@ function App() {
 
                         {isExpanded && (
                             <tr>
-                                <td colSpan={3} className="task-Description">
+                                <td colSpan={4} className="task-Description">
                                         {task.description || 'No description provided.'}
                                 </td>
                                 <td className="modifySpace">

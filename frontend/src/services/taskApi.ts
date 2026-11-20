@@ -1,4 +1,4 @@
-﻿import type { Task } from '../types/Task';
+﻿import type { Task, TaskPriority } from '../types/Task';
 
 const API_URL = '/api/tasks';
 
@@ -6,6 +6,7 @@ export interface CreateTaskRequest {
     title: string;
     description: string;
     dueDate: string | null;
+    priority: TaskPriority;
 }
 
 export async function getTasks(): Promise<Task[]> {

@@ -2,14 +2,14 @@ package com.bazyl02.organizer.service;
 
 import com.bazyl02.organizer.dto.UpdateTaskRequest;
 import com.bazyl02.organizer.model.Task;
+import com.bazyl02.organizer.model.TaskPriority;
 import com.bazyl02.organizer.repository.TaskRepository;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicLong;
 
 @Service
 public class TaskService {
@@ -25,6 +25,11 @@ public class TaskService {
 
     public Task createTask(Task task) {
         task.setId(null);
+
+        if (task.getPriority() == null) {
+            task.setPriority(TaskPriority.MEDIUM);
+        }
+
         return taskRepository.save(task);
     }
 
@@ -45,6 +50,9 @@ public class TaskService {
         task.setTitle(request.getTitle());
         task.setDescription(request.getDescription());
         task.setDueDate(request.getDueDate());
+        task.setPriority(request.getPriority() != null
+                ? request.getPriority()
+                : TaskPriority.MEDIUM);
 
         return taskRepository.save(task);
     }

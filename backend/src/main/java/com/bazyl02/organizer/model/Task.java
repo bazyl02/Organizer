@@ -13,6 +13,10 @@ public class Task {
     @Column(nullable = false)
     private String title;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private TaskPriority priority = TaskPriority.MEDIUM;
+
     private String description;
     private boolean completed;
     private LocalDate dueDate;
@@ -20,12 +24,13 @@ public class Task {
     public Task(){}
 
     public Task(Long id, String title, String description,
-                boolean completed, LocalDate dueDate) {
+                boolean completed, LocalDate dueDate, TaskPriority priority) {
         this.id = id;
         this.title = title;
         this.description = description;
         this.completed = completed;
         this.dueDate = dueDate;
+        this.priority = priority;
     }
 
     public Long getId() {
@@ -68,4 +73,11 @@ public class Task {
         this.completed = completed;
     }
 
+    public TaskPriority getPriority() {
+        return priority;
+    }
+
+    public void setPriority(TaskPriority priority) {
+        this.priority = priority;
+    }
 }

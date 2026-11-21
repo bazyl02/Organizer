@@ -91,8 +91,6 @@
 
 .listHeader-Remove {
     width: 16px;
-    align-items: center;
-    justify-content: center;
 }
 .createTaskButton {
     color: #00aa00;
@@ -112,10 +110,6 @@
     background: #c2fec2;
 }
 
-.h1{
-    padding-bottom: 15px;
-}
-
 .task-modifyButton {
     border: none;
     background: none;
@@ -128,15 +122,11 @@
     background-color: #777777;
 }
 
-.modifySpace {
-    rgba(55, 55, 58, 1)
-}
-
 .priority-badge {
     display: inline-block;
-    padding: 4px 10px;
+    padding: 4px 9px;
     border-radius: 12px;
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     font-weight: 500;
 }
 
@@ -158,4 +148,154 @@
 .priority-critical {
     background-color: #ff9999;
     color: #aa0000;
+}
+
+
+/* Main controls container */
+.taskControls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+    margin-left:8px;
+    margin-right:8px;
+}
+
+/* Search */
+.searchInput {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 0 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.searchInput input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 0.95rem;
+}
+
+.searchIcon {
+    display: flex;
+    align-items: center;
+}
+
+/* Filters */
+.filtersSection {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.filtersHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.filtersHeader h3 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.clearFilters {
+    padding: 0;
+    border: 1px solid white;
+    border-radius: 6px;
+    padding: 4px 4px;
+    background: none;
+    color: #999;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.clearFilters:hover {
+    color: #555;
+    text-decoration: underline;
+}
+
+.filtersRow {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.filter {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.filter label,
+.sortingControl label {
+    font-size: 0.85rem;
+    color: #777;
+}
+
+.filter select,
+.sortingControl select {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: none;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+/* Sorting */
+.sortingRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.taskCount {
+    color: #777;
+    font-size: 0.85rem;
+}
+
+.sortingControl {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sortingControl select {
+    width: auto;
+    min-width: 170px;
+}
+
+@media (max-width: 600px) {
+    .filtersRow {
+        grid-template-columns: 1fr;
+    }
+
+    .sortingRow {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .sortingControl {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .sortingControl select {
+        flex: 1;
+        min-width: 0;
+    }
 }

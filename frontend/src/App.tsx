@@ -8,6 +8,10 @@ import { sortTasks } from './utils/sortTasks';
 import type { SortField, SortDirection } from './types/TaskSorting';
 import type { SortOption } from './types/TaskSorting';
 
+import { filterTasks } from './utils/filterTasks';
+import type { FilterCompletion, FilterPriority, FilterDate } from './types/TaskFiltering';
+import type { FilterOption } from './types/TaskFiltering';
+
 import wrench from './assets/wrench.svg';
 
 import "./App.css"
@@ -22,10 +26,31 @@ function App() {
         field: 'none',
         direction: 'asc',
     });
+    const [filterOption, setFilterOption] = useState<FilterOption>({
+        completion: 'ALL',
+        priority: 'ALL',
+        date: 'ALL',
+    });
+
+    const [searchQuery, setSearchQuery] = useState('');
+
+    const searchedTasks = tasks.filter(task => {
+        const query = searchQuery.toLowerCase();
+
+        return (
+            task.title.toLowerCase().includes(query) ||
+            task.description.toLowerCase().includes(query)
+        );
+    });
+
+    const filteredTasks = useMemo(
+        () => filterTasks(searchedTasks, filterOption),
+        [searchedTasks, filterOption]
+    );
 
     const sortedTasks = useMemo(
-        () => sortTasks(tasks, sortOption),
-        [tasks, sortOption]
+        () => sortTasks(filteredTasks, sortOption),
+        [filteredTasks, sortOption]
     );
 
     useEffect(() => {
@@ -38,6 +63,14 @@ function App() {
         setExpandedTaskId((currentId) =>
             currentId === taskId ? null : taskId
         );
+    }
+
+    function handleFilterChange(valueCompletion: string, valuePriority: string, valueDate: string) {
+        const completion = valueCompletion as FilterCompletion;
+        const priority = valuePriority as FilterPriority;
+        const date = valueDate as FilterDate;
+
+        setFilterOption({ completion, priority, date });
     }
 
     function handleSortChange(value: string) {
@@ -110,28 +143,130 @@ function App() {
 
             {error && <p style={{ color: 'red' }}>{error}</p>}
 
-            <div className="sorting-control">
-                <label htmlFor="task-sort">Sort by:</label>
+            <div className="taskControls">
+                <div className="searchRow">
+                    <div className="searchInput">
+                        <span className="searchIcon">
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <circle cx="11" cy="11" r="8" />
+                                <path d="m21 21-4.35-4.35" />
+                            </svg>
+                        </span>
 
-                <select
-                    id="task-sort"
-                    value={`${sortOption.field}-${sortOption.direction}`}
-                    onChange={(event) => handleSortChange(event.target.value)}
-                >
-                    <option value="none-asc">Default order</option>
+                        <input
+                            type="text"
+                            placeholder="Search tasks..."
+                            value={searchQuery}
+                            onChange={event => setSearchQuery(event.target.value)}
+                        />
+                    </div>
+                </div>
 
-                    <option value="completion-asc">Incomplete first</option>
-                    <option value="completion-desc">Completed first</option>
+                {/* Filters section */}
+                <div className="filtersSection">
 
-                    <option value="title-asc">Title (A-Z)</option>
-                    <option value="title-desc">Title (Z-A)</option>
+                    <div className="filtersHeader">
+                        <h3>Filter by</h3>
 
-                    <option value="dueDate-asc">Due date (earliest first)</option>
-                    <option value="dueDate-desc">Due date (latest first)</option>
+                        <button
+                            className="clearFilters"
+                            onClick={() => {
+                                handleFilterChange("ALL", "ALL", "ALL")
+                            }}
+                        >
+                            Clear filters
+                        </button>
+                    </div>
 
-                    <option value="priority-asc">Priority (Low-Critical)</option>
-                    <option value="priority-desc">Priority (Critical-Low)</option>
-                </select>
+                    <div className="filtersRow">
+
+                        <div className="filter">
+                            <label htmlFor="completionFilter">Completion</label>
+                            <select
+                                id="completionFilter"
+                                value={filterOption.completion}
+                                onChange={event => handleFilterChange(event.target.value, filterOption.priority, filterOption.date)}
+                            >
+                                <option value="ALL">All</option>
+                                <option value="COMPLETED">Completed</option>
+                                <option value="INCOMPLETE">Incomplete</option>
+                            </select>
+                        </div>
+
+                        <div className="filter">
+                            <label htmlFor="priorityFilter">Priority</label>
+                            <select
+                                id="priorityFilter"
+                                value={filterOption.priority}
+                                onChange={event => handleFilterChange(filterOption.completion, event.target.value, filterOption.date)}
+                            >
+                                <option value="ALL">All</option>
+                                <option value="LOW">Low</option>
+                                <option value="MEDIUM">Medium</option>
+                                <option value="HIGH">High</option>
+                                <option value="CRITICAL">Critical</option>
+                            </select>
+                        </div>
+
+                        <div className="filter">
+                            <label htmlFor="dueDateFilter">Due date</label>
+                            <select
+                                id="dueDateFilter"
+                                value={filterOption.date}
+                                onChange={event => handleFilterChange(filterOption.completion, filterOption.priority, event.target.value)}
+                            >
+                                <option value="ALL">All</option>
+                                <option value="OVERDUE">Overdue</option>
+                                <option value="TODAY">Due today</option>
+                                <option value="UPCOMING">Upcoming</option>
+                                <option value="NO_DATE">No due date</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+                {/* Sorting and result count */}
+                <div className="sortingRow">
+
+                    <span className="taskCount">
+                        Showing {sortedTasks.length} of {tasks.length} tasks
+                    </span>
+
+                    <div className="sortingControl">
+                        <label htmlFor="taskSorting">Sort by</label>
+
+                        <select
+                            id="task-sort"
+                            value={`${sortOption.field}-${sortOption.direction}`}
+                            onChange={(event) => handleSortChange(event.target.value)}
+                        >
+                            <option value="none-asc">Default order</option>
+
+                            <option value="completion-asc">Incomplete first</option>
+                            <option value="completion-desc">Completed first</option>
+
+                            <option value="title-asc">Title (A-Z)</option>
+                            <option value="title-desc">Title (Z-A)</option>
+
+                            <option value="dueDate-asc">Due date (earliest first)</option>
+                            <option value="dueDate-desc">Due date (latest first)</option>
+
+                            <option value="priority-asc">Priority (Low-Critical)</option>
+                            <option value="priority-desc">Priority (Critical-Low)</option>
+                        </select>
+                    </div>
+                </div>
             </div>
 
             <table className="taskList">

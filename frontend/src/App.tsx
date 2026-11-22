@@ -1,7 +1,7 @@
 import { useEffect, useState, useMemo } from 'react';
 
-import type { Task } from './types/Task';
-import { getTasks, createTask, updateTask, updateTaskCompletion, deleteTask } from './services/taskApi';
+import type { Task, Tag } from './types/Task';
+import { getTasks, createTask, updateTask, updateTaskCompletion, deleteTask, getTags } from './services/taskApi';
 import TaskModal from './components/TaskModal';
 import type { CreateTaskRequest } from './services/taskApi';
 import { sortTasks } from './utils/sortTasks';
@@ -18,6 +18,7 @@ import "./App.css"
 
 function App() {
     const [tasks, setTasks] = useState<Task[]>([]);
+    const [availableTags, setAvailableTags] = useState<Tag[]>([]);
     const [error, setError] = useState('');
     const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
     const [expandedTaskId, setExpandedTaskId] = useState<number | null>(null);
@@ -31,6 +32,7 @@ function App() {
         priority: 'ALL',
         date: 'ALL',
     });
+    const [selectedTagFilters, setSelectedTagFilters] = useState<string[]>([]);
 
     const [searchQuery, setSearchQuery] = useState('');
 
@@ -44,8 +46,8 @@ function App() {
     });
 
     const filteredTasks = useMemo(
-        () => filterTasks(searchedTasks, filterOption),
-        [searchedTasks, filterOption]
+        () => filterTasks(searchedTasks, filterOption, selectedTagFilters),
+        [searchedTasks, filterOption, selectedTagFilters]
     );
 
     const sortedTasks = useMemo(
@@ -54,9 +56,21 @@ function App() {
     );
 
     useEffect(() => {
-        getTasks()
-            .then(setTasks)
-            .catch(() => setError('Failed to load tasks'));
+        async function loadData() {
+            try {
+                const [loadedTasks, loadedTags] = await Promise.all([
+                    getTasks(),
+                    getTags()
+                ]);
+
+                setTasks(loadedTasks);
+                setAvailableTags(loadedTags);
+            } catch (error) {
+                console.error('Failed to load data:', error);
+            }
+        }
+
+        loadData();
     }, []);
 
     function handleTaskExpand(taskId: number) {
@@ -98,6 +112,14 @@ function App() {
 
             setTasks((currentTasks) => [...currentTasks, newTask]);
         }
+
+        const [updatedTasks, updatedTags] = await Promise.all([
+            getTasks(),
+            getTags()
+        ]);
+
+        setTasks(updatedTasks);
+        setAvailableTags(updatedTags);
     }
 
     async function handleCompletionChange(task: Task) {
@@ -136,6 +158,7 @@ function App() {
                 <TaskModal
                     key={taskToEdit?.id ?? 'new-task'}
                     task={taskToEdit ?? undefined}
+                    availableTags={availableTags}
                     onClose={() => { setIsCreateDialogOpen(false); setTaskToEdit(null); }}
                     onSubmit={handleSaveTask}
                 />
@@ -181,7 +204,8 @@ function App() {
                         <button
                             className="clearFilters"
                             onClick={() => {
-                                handleFilterChange("ALL", "ALL", "ALL")
+                                handleFilterChange("ALL", "ALL", "ALL");
+                                setSelectedTagFilters([]);
                             }}
                         >
                             Clear filters
@@ -234,6 +258,33 @@ function App() {
                         </div>
 
                     </div>
+                </div>
+
+                <div className="tagFilters">
+                    <label>Tags</label>
+
+                    {availableTags.map(tag => (
+                        <label key={tag.id}>
+                            <input
+                                type="checkbox"
+                                checked={selectedTagFilters.includes(tag.name)}
+                                onChange={event => {
+                                    if (event.target.checked) {
+                                        setSelectedTagFilters(current => [
+                                            ...current,
+                                            tag.name
+                                        ]);
+                                    } else {
+                                        setSelectedTagFilters(current =>
+                                            current.filter(name => name !== tag.name)
+                                        );
+                                    }
+                                }}
+                            />
+
+                            {tag.name}
+                        </label>
+                    ))}
                 </div>
 
                 {/* Sorting and result count */}
@@ -369,7 +420,15 @@ function App() {
                         {isExpanded && (
                             <tr>
                                 <td colSpan={4} className="task-Description">
-                                        {task.description || 'No description provided.'}
+                                     <div>{task.description || 'No description provided.'}</div>
+                                     <div className="taskTags">
+                                         {task.tags.map(tag => (
+                                             <span key={tag.id} className="tagChip">
+                                                 {tag.name}
+                                             </span>
+                                         ))}
+                                     </div>
+                                        
                                 </td>
                                 <td className="modifySpace">
                                         <button className="task-modifyButton" onClick={(event) => {

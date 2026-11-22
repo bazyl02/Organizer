@@ -1,17 +1,18 @@
-﻿import { useState } from 'react';
+﻿import { useState, useEffect } from 'react';
 import type { CreateTaskRequest } from '../services/taskApi';
-import type { Task, TaskPriority } from '../types/Task';
+import type { Task, TaskPriority, Tag } from '../types/Task';
 import type { FormEvent } from 'react';
 
 import "./TaskModal.css"
 
 interface TaskDialogProps {
     task?: Task;
+    availableTags: Tag[];
     onClose: () => void;
     onSubmit: (task: CreateTaskRequest) => Promise<void>;
 }
 
-function TaskModal({task, onClose, onSubmit, }: TaskDialogProps)
+function TaskModal({ task, availableTags, onClose, onSubmit, }: TaskDialogProps)
 {
     const isEditing = task !== undefined;
 
@@ -22,6 +23,41 @@ function TaskModal({task, onClose, onSubmit, }: TaskDialogProps)
 
     const [error, setError] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
+
+    const [selectedTags, setSelectedTags] = useState<string[]>(
+        task?.tags.map(tag => tag.name) ?? []
+    );
+
+    const [tagInput, setTagInput] = useState('');
+
+    useEffect(() => {
+        setSelectedTags(task?.tags.map(tag => tag.name) ?? []);
+        setTagInput('');
+    }, [task]);
+
+    function addTag(name: string) {
+        const normalizedName = name.trim().toLowerCase();
+
+        if (!normalizedName) {
+            return;
+        }
+
+        const alreadySelected = selectedTags.some(
+            tag => tag.toLowerCase() === normalizedName
+        );
+
+        if (!alreadySelected) {
+            setSelectedTags(current => [...current, normalizedName]);
+        }
+
+        setTagInput('');
+    }
+
+    function removeTag(name: string) {
+        setSelectedTags(current =>
+            current.filter(tag => tag !== name)
+        );
+    }
 
     async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -40,6 +76,7 @@ function TaskModal({task, onClose, onSubmit, }: TaskDialogProps)
                 description: description.trim(),
                 dueDate: dueDate || null,
                 priority,
+                tags: selectedTags,
             });
 
             onClose();
@@ -49,6 +86,14 @@ function TaskModal({task, onClose, onSubmit, }: TaskDialogProps)
             setIsSubmitting(false);
         }
     }
+
+    const filteredSuggestions = availableTags.filter(tag => {
+        const matchesInput = tag.name.includes(tagInput.toLowerCase());
+
+        const alreadySelected = selectedTags.includes(tag.name);
+
+        return matchesInput && !alreadySelected;
+    });
 
     return (
         <div className="modal-overlay" onMouseDown={onClose}>
@@ -118,6 +163,70 @@ function TaskModal({task, onClose, onSubmit, }: TaskDialogProps)
                     {error && (
                         <p className="dialog-error">{error}</p>
                     )}
+
+                    <div className="tagInputSection">
+
+                        <label>Tags</label>
+
+                        <div className="selectedTags">
+                            {selectedTags.map(tag => (
+                                <span key={tag} className="tagChip">
+                                    {tag}
+
+                                    <button
+                                        type="button"
+                                        onClick={() => removeTag(tag)}
+                                        aria-label={`Remove ${tag}`}
+                                    >
+                                        ×
+                                    </button>
+                                </span>
+                            ))}
+                        </div>
+
+                        <input
+                            type="text"
+                            placeholder="Add a tag..."
+                            value={tagInput}
+                            onChange={event => setTagInput(event.target.value)}
+                            onKeyDown={event => {
+                                if (event.key === 'Enter') {
+                                    event.preventDefault();
+                                    addTag(tagInput);
+                                }
+                            }}
+                        />
+
+                        {tagInput.trim() && (
+                            <div className="tagSuggestions">
+
+                                {filteredSuggestions.map(tag => (
+                                    <button
+                                        type="button"
+                                        key={tag.id}
+                                        onClick={() => addTag(tag.name)}
+                                    >
+                                        {tag.name}
+                                        <span>+</span>
+                                    </button>
+                                ))}
+
+                                {!availableTags.some(
+                                    tag => tag.name === tagInput.trim().toLowerCase()
+                                ) && (
+                                        <button
+                                            type="button"
+                                            onClick={() => addTag(tagInput)}
+                                        >
+                                            Create "{tagInput.trim()}"
+                                            <span>+</span>
+                                        </button>
+                                    )}
+
+                            </div>
+                        )}
+
+                    </div>
 
                     <div className="modal-actions">
                         <button

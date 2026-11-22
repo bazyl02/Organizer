@@ -1,5 +1,6 @@
 package com.bazyl02.organizer.controller;
 
+import com.bazyl02.organizer.dto.CreateTaskRequest;
 import com.bazyl02.organizer.dto.UpdateTaskRequest;
 import com.bazyl02.organizer.model.Task;
 import com.bazyl02.organizer.service.TaskService;
@@ -25,8 +26,8 @@ public class TaskController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Task createTask(@RequestBody Task task) {
-        return taskService.createTask(task);
+    public Task createTask(@RequestBody CreateTaskRequest request) {
+        return taskService.createTask(request);
     }
 
     @PatchMapping("/{id}/completion")

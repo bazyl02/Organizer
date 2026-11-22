@@ -1,4 +1,9 @@
 ﻿export type TaskPriority = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
+
+export interface Tag {
+    id: number;
+    name: string;
+}
 export interface Task {
     id: number;
     title: string;
@@ -6,4 +11,5 @@ export interface Task {
     completed: boolean;
     dueDate: string | null;
     priority: TaskPriority;
+    tags: Tag[];
 }

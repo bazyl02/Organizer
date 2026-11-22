@@ -1,7 +1,7 @@
 ﻿import type { FilterOption } from '../types/TaskFiltering'
 import type { Task } from '../types/Task';
 
-export function filterTasks(tasks: Task[], FilterOptions: FilterOption): Task[] {
+export function filterTasks(tasks: Task[], FilterOptions: FilterOption, filteredTags: string[]): Task[] {
     return tasks.filter(task => {
         // Completion filter
         if (FilterOptions.completion === 'COMPLETED' && !task.completed) {
@@ -47,6 +47,18 @@ export function filterTasks(tasks: Task[], FilterOptions: FilterOption): Task[] 
                     dueDate <= today) {
                     return false;
                 }
+            }
+        }
+
+        if (filteredTags.length > 0) {
+            const taskTagNames = task.tags.map(tag => tag.name);
+
+            const hasMatchingTag = filteredTags.some(
+                selectedTag => taskTagNames.includes(selectedTag)
+            );
+
+            if (!hasMatchingTag) {
+                return false;
             }
         }
 

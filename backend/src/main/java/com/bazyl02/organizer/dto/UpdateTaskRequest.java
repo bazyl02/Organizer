@@ -3,12 +3,14 @@ package com.bazyl02.organizer.dto;
 import com.bazyl02.organizer.model.TaskPriority;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public class UpdateTaskRequest {
     private String title;
     private String description;
     private LocalDate dueDate;
     private TaskPriority priority = TaskPriority.MEDIUM;
+    private List<String> tags;
 
 
     public String getTitle() {
@@ -41,5 +43,13 @@ public class UpdateTaskRequest {
 
     public void setPriority(TaskPriority priority) {
         this.priority = priority;
+    }
+
+    public List<String> getTags() {
+        return tags;
+    }
+
+    public void setTags(List<String> tags) {
+        this.tags = tags;
     }
 }

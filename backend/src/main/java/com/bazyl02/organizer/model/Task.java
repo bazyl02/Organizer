@@ -3,6 +3,9 @@ package com.bazyl02.organizer.model;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 
+import java.util.HashSet;
+import java.util.Set;
+
 @Entity
 @Table(name = "tasks")
 public class Task {
@@ -79,5 +82,21 @@ public class Task {
 
     public void setPriority(TaskPriority priority) {
         this.priority = priority;
+    }
+
+    @ManyToMany
+    @JoinTable(
+            name = "task_tags",
+            joinColumns = @JoinColumn(name = "task_id"),
+            inverseJoinColumns = @JoinColumn(name = "tag_id")
+    )
+    private Set<Tag> tags = new HashSet<>();
+
+    public Set<Tag> getTags() {
+        return tags;
+    }
+
+    public void setTags(Set<Tag> tags) {
+        this.tags = tags;
     }
 }

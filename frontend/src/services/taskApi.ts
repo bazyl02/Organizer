@@ -1,4 +1,4 @@
-﻿import type { Task, TaskPriority } from '../types/Task';
+﻿import type { Task, TaskPriority, Tag } from '../types/Task';
 
 const API_URL = '/api/tasks';
 
@@ -7,6 +7,7 @@ export interface CreateTaskRequest {
     description: string;
     dueDate: string | null;
     priority: TaskPriority;
+    tags: string[];
 }
 
 export async function getTasks(): Promise<Task[]> {
@@ -14,6 +15,16 @@ export async function getTasks(): Promise<Task[]> {
 
     if (!response.ok) {
         throw new Error('Failed to fetch tasks');
+    }
+
+    return response.json();
+}
+
+export async function getTags(): Promise<Tag[]> {
+    const response = await fetch("/api/tags");
+
+    if (!response.ok) {
+        throw new Error('Failed to fetch tags');
     }
 
     return response.json();

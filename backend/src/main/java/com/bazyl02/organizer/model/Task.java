@@ -99,4 +99,22 @@ public class Task {
     public void setTags(Set<Tag> tags) {
         this.tags = tags;
     }
+
+    @OneToMany(
+            mappedBy = "task",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    private Set<Subtask> subtasks = new HashSet<>();
+
+    public void addSubtask(Subtask subtask) {
+        subtasks.add(subtask);
+        subtask.setTask(this);
+    }
+
+    public void removeSubtask(Subtask subtask) {
+        subtasks.remove(subtask);
+        subtask.setTask(null);
+    }
+
 }

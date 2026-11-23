@@ -14,6 +14,8 @@ import type { FilterOption } from './types/TaskFiltering';
 
 import wrench from './assets/wrench.svg';
 
+import SubtaskList from './components/SubtaskList';
+
 import "./App.css"
 
 function App() {
@@ -421,6 +423,7 @@ function App() {
                             <tr>
                                 <td colSpan={4} className="task-Description">
                                      <div>{task.description || 'No description provided.'}</div>
+                                     <SubtaskList taskId={task.id} />
                                      <div className="taskTags">
                                          {task.tags.map(tag => (
                                              <span key={tag.id} className="tagChip">

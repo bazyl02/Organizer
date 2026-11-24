@@ -12,6 +12,8 @@ import { filterTasks } from './utils/filterTasks';
 import type { FilterCompletion, FilterPriority, FilterDate } from './types/TaskFiltering';
 import type { FilterOption } from './types/TaskFiltering';
 
+import CalendarModal from './components/CalendarModal';
+
 import wrench from './assets/wrench.svg';
 
 import SubtaskList from './components/SubtaskList';
@@ -25,6 +27,7 @@ function App() {
     const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
     const [expandedTaskId, setExpandedTaskId] = useState<number | null>(null);
     const [taskToEdit, setTaskToEdit] = useState<Task | null>(null);
+    const [showCalendar, setShowCalendar] = useState(false);
     const [sortOption, setSortOption] = useState<SortOption>({
         field: 'none',
         direction: 'asc',
@@ -163,6 +166,13 @@ function App() {
                     availableTags={availableTags}
                     onClose={() => { setIsCreateDialogOpen(false); setTaskToEdit(null); }}
                     onSubmit={handleSaveTask}
+                />
+            )}
+
+            {showCalendar && (
+                <CalendarModal
+                    tasks={tasks}
+                    onClose={() => setShowCalendar(false)}
                 />
             )}
 
@@ -321,6 +331,13 @@ function App() {
                     </div>
                 </div>
             </div>
+
+            <button
+                type="button"
+                onClick={() => setShowCalendar(true)}
+            >
+                Open calendar
+            </button>
 
             <table className="taskList">
                 <thead>

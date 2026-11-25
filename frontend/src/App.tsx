@@ -306,7 +306,29 @@ function App() {
                         Showing {sortedTasks.length} of {tasks.length} tasks
                     </span>
 
+                    
+
                     <div className="sortingControl">
+                        <button
+                            className="calendar-button"
+                            type="button"
+                            onClick={() => setShowCalendar(true)}
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                width="32"
+                                height="32"
+                                viewBox="0 0 20 20"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <rect x="2.5" y="4.5" width="15" height="13" rx="2" />
+                                <path d="M6.5 2.5v4M13.5 2.5v4M2.5 8.5h15" />
+                                <path d="M6.5 11.5h.01M10 11.5h.01M13.5 11.5h.01M6.5 14.5h.01M10 14.5h.01" />
+                            </svg>
+                        </button>
+
                         <label htmlFor="taskSorting">Sort by</label>
 
                         <select
@@ -331,13 +353,6 @@ function App() {
                     </div>
                 </div>
             </div>
-
-            <button
-                type="button"
-                onClick={() => setShowCalendar(true)}
-            >
-                Open calendar
-            </button>
 
             <table className="taskList">
                 <thead>

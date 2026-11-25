@@ -326,3 +326,14 @@
     font-size: 1rem;
     padding: 0;
 }
+
+.calendar-button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 1px 1px;
+}
+
+.calendar-button:hover {
+    color: #24519a;
+}

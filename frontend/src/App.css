@@ -337,3 +337,55 @@
 .calendar-button:hover {
     color: #24519a;
 }
+
+.delete-confirmMain {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.delete-confirmWin {
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    display: flex;
+    background-color: #444444;
+    border: 1px solid #222222;
+    border-radius: 8px;
+    padding: 4px 9px;
+}
+
+.delete-confirmButtons {
+    gap: 5px;
+    display: flex;
+}
+
+.delete-confirmButtonsYes {
+    background: #66cc66;
+    color: #126712;
+    border: 1px solid #157715;
+    border-radius: 8px;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.delete-confirmButtonsYes:hover {
+    background: #aaccaa;
+}
+
+.delete-confirmButtonsNo {
+    background: #cc6666;
+    color: #671212;
+    border: 1px solid #771515;
+    border-radius: 8px;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.delete-confirmButtonsNo:hover {
+    background: #ccaaaa;
+}

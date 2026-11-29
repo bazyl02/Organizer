@@ -25,8 +25,10 @@ function App() {
     const [availableTags, setAvailableTags] = useState<Tag[]>([]);
     const [error, setError] = useState('');
     const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
+    const [isDeleteDialogOpen, setDeleteDialogOpen] = useState(false);
     const [expandedTaskId, setExpandedTaskId] = useState<number | null>(null);
     const [taskToEdit, setTaskToEdit] = useState<Task | null>(null);
+    const [taskToDelete, setTaskToDelete] = useState<Task | null>(null);
     const [showCalendar, setShowCalendar] = useState(false);
     const [sortOption, setSortOption] = useState<SortOption>({
         field: 'none',
@@ -167,6 +169,23 @@ function App() {
                     onClose={() => { setIsCreateDialogOpen(false); setTaskToEdit(null); }}
                     onSubmit={handleSaveTask}
                 />
+            )}
+
+
+            {(isDeleteDialogOpen || taskToDelete !== null) && (
+                <div className="delete-confirmMain">
+                    <div className="delete-confirmWin">
+                        <h2>Delete task?</h2>
+                        <div className="delete-confirmButtons">
+                            <button className="delete-confirmButtonsYes" onClick={() => { setDeleteDialogOpen(false); handleDelete(taskToDelete.id); setTaskToDelete(null); }}>
+                                Yes
+                            </button>
+                            <button className="delete-confirmButtonsNo" onClick={() => { setTaskToDelete(null); setDeleteDialogOpen(false); }}>
+                                No
+                            </button>
+                        </div>
+                    </div>
+                </div>
             )}
 
             {showCalendar && (
@@ -428,8 +447,8 @@ function App() {
                         <td className="task-Date">
                             {task.dueDate || '-'}
                         </td>
-                        <td className="task-Remove">
-                            <button onClick={(event) => { event.stopPropagation(); handleDelete(task.id); }} className="task-RemoveButton">
+                                <td className="task-Remove">
+                                    <button onClick={(event) => { event.stopPropagation(); setDeleteDialogOpen(true); setTaskToDelete(task); }} className="task-RemoveButton">
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
                                     width="18"

@@ -422,6 +422,7 @@ function App() {
                     </tr>
                 </thead>
                 <tbody>
+                <>
                 {sortedTasks.map((task) => {
                     const isExpanded = expandedTaskId === task.id;
 
@@ -512,6 +513,14 @@ function App() {
                     </>
                     )
                 })}
+                    {sortedTasks.length === 0 && (
+                        <tr>
+                            <td colSpan={5}>
+                                <label>No tasks here! Go add some :D</label>
+                            </td>
+                        </tr>
+                    )}
+                </>
                 </tbody>
             </table>
         </main>

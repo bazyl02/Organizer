@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from 'react';
+import { useEffect, useState, useMemo, useRef } from 'react';
 
 import type { Task, Tag } from './types/Task';
 import { getTasks, createTask, updateTask, updateTaskCompletion, deleteTask, getTags } from './services/taskApi';
@@ -31,6 +31,14 @@ function App() {
     const [taskToEdit, setTaskToEdit] = useState<Task | null>(null);
     const [taskToDelete, setTaskToDelete] = useState<Task | null>(null);
     const [showCalendar, setShowCalendar] = useState(false);
+
+    const [deletedTask, setDeletedTask] = useState<Task | null>(null);
+
+    const deletionTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    const [timeLeft, setTimeLeft] = useState(100);
+    const deletionDeadline = useRef<number | null>(null);
+
     const [sortOption, setSortOption] = useState<SortOption>({
         field: 'none',
         direction: 'asc',
@@ -104,6 +112,19 @@ function App() {
         setSortOption({ field, direction });
     }
 
+    async function handleUndoDeletion() {
+        if (!deletedTask) return;
+
+        if (deletionTimer.current) {
+            clearTimeout(deletionTimer.current);
+            deletionTimer.current = null;
+        }
+
+        setTasks(current => [...current, deletedTask]);
+
+        setDeletedTask(null);
+    }
+
     async function handleSaveTask(taskData: CreateTaskRequest) {
         if (taskToEdit) {
             // Update existing task
@@ -144,18 +165,62 @@ function App() {
         }
     }
 
-    async function handleDelete(taskId: number) {
-        try {
-            await deleteTask(taskId);
+    useEffect(() => {
+        if (!deletedTask) return;
 
-            setTasks((previousTasks) =>
-                previousTasks.filter((task) => task.id !== taskId)
+        const interval = setInterval(() => {
+            if (deletionDeadline.current === null) return;
+
+            const remaining = Math.max(
+                0,
+                deletionDeadline.current - Date.now()
             );
 
-            setError('');
-        } catch {
-            setError('Failed to delete task');
+            setTimeLeft((remaining / 5000) * 100);
+        }, 50);
+
+        return () => clearInterval(interval);
+    }, [deletedTask]);
+
+    async function handleDelete(task: Task) {
+
+        if (deletionTimer.current) {
+            clearTimeout(deletionTimer.current);
         }
+
+        if (deletedTask) {
+            deleteTask(deletedTask.id).catch(console.error);
+        }
+
+        // Remove the task from the visible list.
+        setTasks(current =>
+            current.filter(item => item.id !== task.id)
+        );
+
+        setDeletedTask(task);
+
+
+        const deadline = Date.now() + 5000;
+        deletionDeadline.current = deadline;
+        setTimeLeft(100);
+
+
+        deletionTimer.current = setTimeout(async () => {
+            try {
+                await deleteTask(task.id);
+
+                setError('');
+            } catch { 
+                setError('Failed to delete task');
+
+                // Restore the task if deletion failed.
+                setTasks(current => [...current, task]);
+            } finally {
+                setDeletedTask(null);
+                deletionTimer.current = null;
+                deletionDeadline.current = null;
+            }
+        }, 5000);
     }
 
     return (
@@ -178,7 +243,7 @@ function App() {
                     <div className="delete-confirmWin">
                         <h2>Delete task?</h2>
                         <div className="delete-confirmButtons">
-                            <button className="delete-confirmButtonsYes" onClick={() => { setDeleteDialogOpen(false); handleDelete(taskToDelete.id); setTaskToDelete(null); }}>
+                            <button className="delete-confirmButtonsYes" onClick={() => { setDeleteDialogOpen(false); handleDelete(taskToDelete); setTaskToDelete(null); }}>
                                 Yes
                             </button>
                             <button className="delete-confirmButtonsNo" onClick={() => { setTaskToDelete(null); setDeleteDialogOpen(false); }}>
@@ -335,9 +400,18 @@ function App() {
                         Showing {sortedTasks.length} of {tasks.length} tasks
                     </span>
 
-                    
-
                     <div className="sortingControl">
+
+                        {deletedTask !== null && (
+                            <button
+                                type="button"
+                                className="undo-button"
+                                style={{ '--progress': `${timeLeft}%` } as React.CSSProperties}
+                                onClick={handleUndoDeletion}
+                            >
+                                Undo
+                            </button>
+                        )}
                         <button
                             className="calendar-button"
                             type="button"

@@ -225,7 +225,7 @@
 
 .filtersRow {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px;
 }
 
@@ -388,4 +388,53 @@
 
 .delete-confirmButtonsNo:hover {
     background: #ccaaaa;
+}
+
+
+.tagFiltersMain {
+    color: white;
+    padding: 6px 0px;
+    border: 1px solid #ffffff;
+    border-radius: 6px;
+    background: #2B2A33;
+    cursor: pointer;
+    position: relative;
+}
+
+.tagFiltersButton{
+    color: white;
+    cursor: pointer;
+}
+
+.tagFiltersButton div {
+    justify-content: start;
+    flex-direction: row;
+    display: flex;
+    font-size: 0.9rem;
+    padding: 0px 8px;
+}
+
+.tagFilterListItem {
+    align-items:center;
+    justify-content: start;
+    flex-direction: row;
+    display: flex;
+    
+    font-size: 18px;
+    font-weight: 500;
+    padding: 3px;
+}
+
+.tagFilterListItem input{
+    width: 24px;
+    height: 24px;
+}
+
+.tagFiltersList {
+    margin-top: 6px;
+    position: absolute;
+    background: #2B2A33;
+    width: 100%;
+    border: 1px solid #999;
+    border-radius: 6px;
 }

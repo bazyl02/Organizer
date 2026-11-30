@@ -26,6 +26,7 @@ function App() {
     const [error, setError] = useState('');
     const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
     const [isDeleteDialogOpen, setDeleteDialogOpen] = useState(false);
+    const [isTagFilterOpen, setTagFilterOpen] = useState(false);
     const [expandedTaskId, setExpandedTaskId] = useState<number | null>(null);
     const [taskToEdit, setTaskToEdit] = useState<Task | null>(null);
     const [taskToDelete, setTaskToDelete] = useState<Task | null>(null);
@@ -288,35 +289,44 @@ function App() {
                             </select>
                         </div>
 
+                        <div className="filter">
+                            <label>Tag</label>
+                            <div className="tagFiltersMain">
+                                <div className="tagFiltersButton" onClick={() => { setTagFilterOpen(!isTagFilterOpen) }}>
+                                    <div>Select tags...</div>
+                                </div>
+
+                                {isTagFilterOpen && (<div className="tagFiltersList">
+                                    {availableTags.map(tag => (
+                                        <div className="tagFilterListItem">
+                                            <input
+                                                type="checkbox"
+                                                checked={selectedTagFilters.includes(tag.name)}
+                                                onChange={event => {
+                                                    if (event.target.checked) {
+                                                        setSelectedTagFilters(current => [
+                                                            ...current,
+                                                            tag.name
+                                                        ]);
+                                                    } else {
+                                                        setSelectedTagFilters(current =>
+                                                            current.filter(name => name !== tag.name)
+                                                        );
+                                                    }
+                                                }} />
+                                            <div>
+                                                {tag.name}
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                                )}
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div className="tagFilters">
-                    <label>Tags</label>
 
-                    {availableTags.map(tag => (
-                        <label key={tag.id}>
-                            <input
-                                type="checkbox"
-                                checked={selectedTagFilters.includes(tag.name)}
-                                onChange={event => {
-                                    if (event.target.checked) {
-                                        setSelectedTagFilters(current => [
-                                            ...current,
-                                            tag.name
-                                        ]);
-                                    } else {
-                                        setSelectedTagFilters(current =>
-                                            current.filter(name => name !== tag.name)
-                                        );
-                                    }
-                                }}
-                            />
-
-                            {tag.name}
-                        </label>
-                    ))}
-                </div>
 
                 {/* Sorting and result count */}
                 <div className="sortingRow">

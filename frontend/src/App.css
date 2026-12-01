@@ -10,10 +10,12 @@
 .task {
     background-color: rgba(55, 55, 58, 1);
     cursor: pointer;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .task:hover {
     background-color: rgba(64, 64, 68, 1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .task-DescriptionRow td {
@@ -30,10 +32,11 @@
     
 }
 
-.task-Title{
+.task-Title {
     color: white;
-    text-align:left;
-    text-wrap-mode:wrap;
+    text-align: left;
+    text-wrap-mode: wrap;
+    transition: color 0.2s ease, opacity 0.2s ease;
 }
 
 .task-TitleText{
@@ -212,15 +215,16 @@
     border: 1px solid white;
     border-radius: 6px;
     padding: 4px 4px;
-    background: none;
-    color: #999;
+    background: #2B2A33;
+    color: #ccc;
     font-size: 0.85rem;
     cursor: pointer;
 }
 
 .clearFilters:hover {
-    color: #555;
+    color: #24519a;
     text-decoration: underline;
+    background: #2D2C44;
 }
 
 .filtersRow {
@@ -346,6 +350,7 @@
     justify-content: center;
     align-items: center;
     z-index: 1000;
+    animation: fadeIn 0.2s ease;
 }
 
 .delete-confirmWin {
@@ -357,6 +362,7 @@
     border: 1px solid #222222;
     border-radius: 8px;
     padding: 4px 9px;
+    animation: modalAppear 0.25s ease;
 }
 
 .delete-confirmButtons {
@@ -452,6 +458,7 @@
     border-radius: 6px;
     font-size: 18px;
     font-weight: 500;
+    animation: notificationAppear 0.25s ease-out;
 }
 
 .undo-button::before {
@@ -464,3 +471,44 @@
     transition: width 50ms linear;
 }
 
+@keyframes notificationAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+input[type="checkbox"] {
+    transition: transform 0.15s ease;
+}
+
+input[type="checkbox"]:checked {
+    transform: scale(1.1);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}

@@ -7,6 +7,7 @@
     justify-content: center;
     align-items: center;
     padding: 20px;
+    animation: fadeIn 0.2s ease;
 }
 
 .calendar-modal {
@@ -19,6 +20,7 @@
     border-radius: 10px;
     padding: 20px;
     box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+    animation: modalAppear 0.25s ease;
 }
 
 .calendar-header {
@@ -147,6 +149,29 @@
     color: #555;
     text-decoration: line-through;
 }
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
 
 @media (max-width: 650px) {
     .calendar-backdrop {

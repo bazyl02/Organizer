@@ -39,6 +39,14 @@ function App() {
     const [timeLeft, setTimeLeft] = useState(100);
     const deletionDeadline = useRef<number | null>(null);
 
+    type Theme = 'light' | 'dark';
+
+    const [theme, setTheme] = useState<Theme>(() => {
+        const savedTheme = localStorage.getItem('theme');
+
+        return savedTheme === 'dark' ? 'dark' : 'light';
+    });
+
     const [sortOption, setSortOption] = useState<SortOption>({
         field: 'none',
         direction: 'asc',
@@ -70,6 +78,11 @@ function App() {
         () => sortTasks(filteredTasks, sortOption),
         [filteredTasks, sortOption]
     );
+
+    useEffect(() => {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+    }, [theme]);
 
     useEffect(() => {
         async function loadData() {
@@ -260,6 +273,13 @@ function App() {
                     onClose={() => setShowCalendar(false)}
                 />
             )}
+
+            <button
+                type="button"
+                onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+            >
+                {theme === 'light' ? 'Dark mode' : 'Light mode'}
+            </button>
 
             {error && <p style={{ color: 'red' }}>{error}</p>}
 

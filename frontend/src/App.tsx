@@ -237,8 +237,8 @@ function App() {
     }
 
     return (
-        <main>
-            <h1>Organizer</h1>
+        <main className="mainScreen">
+            <h1 className="mainLabel">Organizer</h1>
 
             {(isCreateDialogOpen || taskToEdit !== null)&&(
                 <TaskModal

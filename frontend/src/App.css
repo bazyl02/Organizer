@@ -1,48 +1,46 @@
 /* Light theme */
 :root,
 [data-theme="light"] {
+    /*Backgrounds*/
     --background: #f5f5f5;
-    --task-background: rgba(255, 255, 255, 1);
-    --task-background-hover: rgba(255, 255, 255, 1);
-    --header-background: rgba(255, 255, 255, 1);
-
-    --text-color-main: black;
-
+    --task-background: rgba(192, 192, 200, 1);
+    --task-background-hover: rgba(225, 225, 235, 1);
+    --header-background: rgba(178, 178, 185, 1);
+    --interactibles-background: #888890;
+    /*Text*/
+    --text-primary: black;
+    --text-secondary: #666;
+    /*Tags*/
+    --tag-color: #c0c0dd;
+    /**/
     --border-color: black;
-    --surface: #ffffff;
-    --surface-secondary: #eeeeee;
-    --text-primary: #222222;
-    --text-secondary: #666666;
-    --border: #dddddd;
-    --accent: #5271ff;
-    --accent-hover: #405edb;
-    --danger: #e05252;
-    --success: #42a66c;
-    --shadow: rgba(0, 0, 0, 0.1);
 }
 
 /* Dark theme */
 [data-theme="dark"] {
+    /*Backgrounds*/
     --background: #181818;
     --task-background: rgba(55, 55, 58, 1);
     --task-background-hover: rgba(64, 64, 68, 1);
     --header-background: rgba(35, 35, 38, 1);
-
-    --text-color-main: white;
-
+    --interactibles-background: #2B2A33;
+    /*Text*/
+    --text-primary: white;
+    --text-secondary: #888;
+    /*Tags*/
+    --tag-color: #d0d0ee;
+    /**/
     --border-color: white;
-    --surface: #242424;
-    --surface-secondary: #303030;
-    --text-primary: #eeeeee;
-    --text-secondary: #aaaaaa;
-    --border: #414141;
-    --accent: #7189ff;
-    --accent-hover: #8da0ff;
-    --danger: #f06b6b;
-    --success: #55c98a;
-    --shadow: rgba(0, 0, 0, 0.3);
 }
 
+.mainScreen{
+    background: var(--background);
+}
+
+.mainLabel{
+    color: var(--text-primary);
+}
+/* Tasks */
 .taskList {
     background: none;
     margin-left: 1%;
@@ -72,11 +70,11 @@
     text-align: left;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    color: #888;
+    color: var(--text-secondary);
 }
 
 .task-Title {
-    color: var( --text-color-main);
+    color: var(--text-primary);
     text-align: left;
     text-wrap-mode: wrap;
     transition: color 0.2s ease, opacity 0.2s ease;
@@ -97,6 +95,7 @@
 
 .task-Date {
     width:128px;
+    color: var(--text-secondary);
 }
 
 .task-Remove {
@@ -123,6 +122,7 @@
 
 .taskList-Header {
     background-color: var(--header-background);
+    color: var(--text-secondary);
 }
 
 .listHeader-CheckBox {
@@ -214,7 +214,7 @@
     gap: 10px;
     width: 100%;
     padding: 0 12px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--border-color);
     border-radius: 6px;
     box-sizing: border-box;
 }
@@ -227,11 +227,13 @@
     outline: none;
     background: transparent;
     font-size: 0.95rem;
+    color: var(--text-primary);
 }
 
 .searchIcon {
     display: flex;
     align-items: center;
+    color: var(--text-secondary);
 }
 
 /* Filters */
@@ -251,15 +253,16 @@
     margin: 0;
     font-size: 0.95rem;
     font-weight: 600;
+    color: var(--text-secondary);
 }
 
 .clearFilters {
     padding: 0;
-    border: 1px solid white;
+    border: 1px solid var(--border-color);
     border-radius: 6px;
     padding: 4px 4px;
-    background: #2B2A33;
-    color: #ccc;
+    background: var(--interactibles-background);
+    color: var(--text-primary);
     font-size: 0.85rem;
     cursor: pointer;
 }
@@ -267,7 +270,6 @@
 .clearFilters:hover {
     color: #24519a;
     text-decoration: underline;
-    background: #2D2C44;
 }
 
 .filtersRow {
@@ -286,14 +288,14 @@
 .filter label,
 .sortingControl label {
     font-size: 0.85rem;
-    color: #777;
+    color: var(--text-secondary);
 }
 
 .filter select,
 .sortingControl select {
     width: 100%;
     padding: 9px 10px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--border-color);
     border-radius: 6px;
     background-color: none;
     font-size: 0.9rem;
@@ -311,7 +313,7 @@
 }
 
 .taskCount {
-    color: #777;
+    color: var(--text-secondary);
     font-size: 0.85rem;
 }
 
@@ -360,8 +362,8 @@
     gap: 6px;
     padding: 4px 9px;
     border-radius: 12px;
-    background-color: #e8eef8;
-    color: #345078;
+    background-color: var(--tag-color);
+    color: var(--text-secondary);
     font-size: 0.8rem;
 }
 
@@ -379,6 +381,7 @@
     background: none;
     cursor: pointer;
     padding: 1px 1px;
+    color: var(--text-primary);
 }
 
 .calendar-button:hover {
@@ -401,11 +404,15 @@
     justify-content: center;
     flex-direction: column;
     display: flex;
-    background-color: #444444;
-    border: 1px solid #222222;
+    background-color: var(--task-background);
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     padding: 4px 9px;
     animation: modalAppear 0.25s ease;
+}
+
+.delete-confirmWin h2{
+    color: var(--text-primary);
 }
 
 .delete-confirmButtons {
@@ -441,17 +448,17 @@
 
 
 .tagFiltersMain {
-    color: white;
+    color: var(--text-primary);
     padding: 6px 0px;
-    border: 1px solid #ffffff;
+    border: 1px solid var(--border-color);
     border-radius: 6px;
-    background: #2B2A33;
+    background: var(--interactibles-background);
     cursor: pointer;
     position: relative;
 }
 
-.tagFiltersButton{
-    color: white;
+.tagFiltersButton {
+    color: var(--text-primary);
     cursor: pointer;
 }
 
@@ -468,13 +475,13 @@
     justify-content: start;
     flex-direction: row;
     display: flex;
-    
+    color: var(--text-primary);
     font-size: 18px;
     font-weight: 500;
     padding: 3px;
 }
 
-.tagFilterListItem input{
+.tagFilterListItem input {
     width: 24px;
     height: 24px;
 }
@@ -482,9 +489,9 @@
 .tagFiltersList {
     margin-top: 6px;
     position: absolute;
-    background: #2B2A33;
+    background: var(--interactibles-background);
     width: 100%;
-    border: 1px solid #999;
+    border: 1px solid var(--border-color);
     border-radius: 6px;
 }
 
@@ -493,7 +500,7 @@
     overflow: hidden;
     background: transparent;
     border: none;
-    color: white;
+    color: var(--text-primary);
     padding: 6px 8px;
     cursor: pointer;
     isolation: isolate;

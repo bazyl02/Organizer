@@ -185,6 +185,7 @@ function TaskModal({ task, availableTags, onClose, onSubmit, }: TaskDialogProps)
                         </div>
 
                         <input
+                            className="tagInput"
                             type="text"
                             placeholder="Add a tag..."
                             value={tagInput}

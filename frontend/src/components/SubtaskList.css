@@ -2,7 +2,7 @@
 .subtask-section {
     margin-top: 20px;
     padding-top: 15px;
-    border-top: 1px solid #ddd;
+    border-top: 1px solid var(--border-color);
 }
 
 .subtask-header {
@@ -15,16 +15,17 @@
     .subtask-header h4 {
         margin: 0;
         font-size: 15px;
+        color: var(--text-primary);
     }
 
     .subtask-header span {
         font-size: 13px;
-        color: #777;
+        color: var(--text-primary);
     }
 
 .subtask-progress {
     height: 5px;
-    background-color: #e5e5e5;
+    background-color: var(--text-secondary);
     border-radius: 5px;
     overflow: hidden;
     margin-bottom: 12px;
@@ -56,17 +57,18 @@
 .subtask-title {
     flex: 1;
     font-size: 14px;
+    color: var(--text-primary);
 }
 
     .subtask-title.completed {
         text-decoration: line-through;
-        color: #999;
+        color: var(--text-secondary);
     }
 
 .subtask-delete {
     border: none;
     background: none;
-    color: #888;
+    color: var(--text-secondary);
     font-size: 20px;
     cursor: pointer;
     padding: 0 5px;
@@ -78,7 +80,7 @@
 
 .subtask-empty,
 .subtask-loading {
-    color: #888;
+    color: var(--text-secondary);
     font-size: 13px;
 }
 
@@ -88,26 +90,34 @@
     margin-top: 12px;
 }
 
-    .subtask-add-form input {
-        flex: 1;
-        min-width: 0;
-        padding: 8px 10px;
-        border: 1px solid #ccc;
-        border-radius: 5px;
-        font: inherit;
-    }
+.subtask-add-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font: inherit;
+    background: var(--interactibles-background);
+    color: var(--text-primary);
+}
 
-    .subtask-add-form button {
-        padding: 8px 14px;
-        border: none;
-        border-radius: 5px;
-        cursor: pointer;
-    }
+.subtask-add-form button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: var(--text-primary);
+    background: var(--interactibles-background);
+}
 
-        .subtask-add-form button:disabled {
-            opacity: 0.5;
-            cursor: default;
-        }
+.subtask-add-form button:hover {
+    background: var(--task-background);
+}
+
+.subtask-add-form button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
 
 .subtask-error {
     color: #d33;

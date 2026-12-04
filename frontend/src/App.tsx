@@ -18,6 +18,7 @@ import wrench from './assets/wrench.svg';
 
 import SubtaskList from './components/SubtaskList';
 
+import "./styles/themes.css"
 import "./App.css"
 
 function App() {

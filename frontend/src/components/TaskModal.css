@@ -10,7 +10,7 @@
 }
 
 .modal-content {
-    background-color: rgba(60, 60, 64, 0.9);
+    background-color: var(--task-background);
     width: 90%;
     max-width: 500px;
     padding: 25px;
@@ -30,6 +30,7 @@
 
 .modal-header h2 {
     margin: 0;
+    color: var(--text-primary);
 }
 
 .modal-close {
@@ -37,6 +38,7 @@
     border: none;
     font-size: 28px;
     cursor: pointer;
+    color: var(--text-primary);
 }
 
 .form-group {
@@ -48,7 +50,7 @@
 
     .form-group label {
         font-weight: 600;
-        color: lightgray
+        color: var(--text-secondary);
     }
 
     .form-group input,
@@ -59,7 +61,8 @@
         border-radius: 6px;
         font-size: 14px;
         font-family: inherit;
-        background: dimgray;
+        background: var(--interactibles-background);
+        color: var(--text-primary);
     }
 
     .form-group textarea {
@@ -96,6 +99,24 @@
 
 .create-button:hover {
     background-color: #1d4ed8;
+}
+
+.tagInput {
+    background: var(--interactibles-background);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.tagInputSection label{
+    color: var(--text-primary);
+}
+
+.tagSuggestions button {
+    color: var(--text-primary);
+    background: var(--interactibles-background);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
 }
 
 @keyframes fadeIn {

@@ -1,40 +1,15 @@
-/* Light theme */
-:root,
-[data-theme="light"] {
-    /*Backgrounds*/
-    --background: #f5f5f5;
-    --task-background: rgba(192, 192, 200, 1);
-    --task-background-hover: rgba(225, 225, 235, 1);
-    --header-background: rgba(178, 178, 185, 1);
-    --interactibles-background: #888890;
-    /*Text*/
-    --text-primary: black;
-    --text-secondary: #666;
-    /*Tags*/
-    --tag-color: #c0c0dd;
-    /**/
-    --border-color: black;
-}
-
-/* Dark theme */
-[data-theme="dark"] {
-    /*Backgrounds*/
-    --background: #181818;
-    --task-background: rgba(55, 55, 58, 1);
-    --task-background-hover: rgba(64, 64, 68, 1);
-    --header-background: rgba(35, 35, 38, 1);
-    --interactibles-background: #2B2A33;
-    /*Text*/
-    --text-primary: white;
-    --text-secondary: #888;
-    /*Tags*/
-    --tag-color: #d0d0ee;
-    /**/
-    --border-color: white;
+body {
+    min-height: 100%;
+    background-color: var(--background);
 }
 
 .mainScreen{
     background: var(--background);
+}
+
+select{
+    background: var(--interactibles-background);
+    color: var(--text-primary);
 }
 
 .mainLabel{
@@ -71,6 +46,7 @@
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     color: var(--text-secondary);
+    background: var(--task-background-hover);
 }
 
 .task-Title {
@@ -154,6 +130,11 @@
 .createTaskButton:hover {
     color: #26dc26;
     background: #c2fec2;
+}
+
+.modifySpace {
+    color: var(--text-secondary);
+    background: var(--task-background-hover);
 }
 
 .task-modifyButton {

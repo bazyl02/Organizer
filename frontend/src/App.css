@@ -358,10 +358,11 @@ select{
 }
 
 .calendar-button {
-    border: none;
+    border: 1px solid var(--border-color);
     background: none;
     cursor: pointer;
     padding: 1px 1px;
+    border-radius: 6px;
     color: var(--text-primary);
 }
 
@@ -542,4 +543,41 @@ input[type="checkbox"]:checked {
         opacity: 1;
         transform: translateY(0) scale(1);
     }
+}
+
+.themeButton {
+    background: none;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.themeButton:hover {
+    color: #24519a;
+}
+
+.theme-icon {
+    cursor: pointer;
+    color: var(--text-color);
+}
+
+.theme-icon .sun,
+.theme-icon .moon {
+    transform-origin: center;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.theme-icon .moon {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+}
+
+.theme-icon.dark .sun {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.5);
+}
+
+.theme-icon.dark .moon {
+    opacity: 1;
+    transform: rotate(0) scale(1);
 }

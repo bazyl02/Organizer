@@ -275,13 +275,6 @@ function App() {
                 />
             )}
 
-            <button
-                type="button"
-                onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-            >
-                {theme === 'light' ? 'Dark mode' : 'Light mode'}
-            </button>
-
             {error && <p style={{ color: 'red' }}>{error}</p>}
 
             <div className="taskControls">
@@ -433,6 +426,44 @@ function App() {
                                 Undo
                             </button>
                         )}
+
+
+                        <button
+                            type="button"
+                            onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+                            className="themeButton"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="32"
+                                height="32"
+                                viewBox="0 0 32 32"
+                                fill="none"
+                                className={`theme-icon ${theme === 'dark' ? 'dark' : ''}`}
+                            >
+                                <g className="sun">
+                                    <circle cx="16" cy="16" r="6"
+                                        stroke="currentColor" stroke-width="2" />
+                                    <path
+                                        d="M16 3V6 M16 26V29 M3 16H6 M26 16H29
+         M6.8 6.8L8.9 8.9 M23.1 23.1L25.2 25.2
+         M25.2 6.8L23.1 8.9 M8.9 23.1L6.8 25.2"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                    />
+                                </g>
+
+                                <path className="moon"
+                                    d="M23.5 20.5A11 11 0 0 1 11.5 8.5
+       A11 11 0 1 0 23.5 20.5Z"
+                                    fill="currentColor"
+                                />
+                            </svg>
+
+
+                        </button>
+
                         <button
                             className="calendar-button"
                             type="button"

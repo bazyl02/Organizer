@@ -7,7 +7,6 @@ import com.bazyl02.organizer.model.Task;
 import com.bazyl02.organizer.repository.TaskRepository;
 import com.bazyl02.organizer.model.TaskPriority;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
